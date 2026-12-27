@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; FAQ – BeachVision</title>
+  <meta name="description" content="Hilfe, Kurzanleitung und häufige Fragen zu BeachVision – Offline Live-Video-Delay &amp; 100 % On-Device KI-Scouting für Beachvolleyball.">
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --surface: #ffffff;
+      --surface-alt: #fff3e6;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1b1b1f;
+        --surface-alt: #251d17;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --border: #2e2e34;
+        --accent: #fb923c;
+        --accent-soft: rgba(251, 146, 60, 0.16);
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn, .nav-link {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover, .nav-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .grid-2 .card { margin-bottom: 0; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+    }
+
+    ol, ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+    }
+
+    details:last-child { margin-bottom: 0; }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff !important;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover { opacity: 0.92; }
+
+    a { color: var(--accent); }
+
+    .hidden { display: none; }
+
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero, .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="./support.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>BeachVision</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="./privacy.html">Datenschutz / Privacy</a>
+        <button type="button" class="lang-btn active" id="btn-de" onclick="setLang('de')">Deutsch</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" id="btn-both" onclick="setLang('both')">DE + EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- GERMAN SUPPORT -->
+    <article id="de" lang="de">
+      <div class="hero">
+        <div class="badge">Hilfe &amp; Support</div>
+        <h1>BeachVision Support &amp; FAQ</h1>
+        <p class="subtitle">
+          Schnellstart-Tipps für das Offline Live-Video-Delay, optimale Kamerapositionen für die On-Device-KI-Analyse und Antworten auf häufige Fragen.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2>Schnellstart: Live Delay</h2>
+          <ol>
+            <li>Stelle dein iPhone oder iPad auf ein Stativ seitlich oder hinter der Grundlinie.</li>
+            <li>Öffne den Tab <strong>Live Delay</strong> und richte das Bild über die Live-Vorschau (PiP) aus.</li>
+            <li>Wähle <strong>5 s, 10 s, 15 s oder 20 s</strong> (oder 3–30 s stufenlos).</li>
+            <li>Nutze <strong>Pause</strong> &amp; <strong>0,5× Zeitlupe</strong> für Technik-Feedback oder tippe auf <strong>Clip 15 s</strong>, um Highlights sofort zu sichern.</li>
+          </ol>
+        </section>
+
+        <section class="card">
+          <h2>Schnellstart: KI-Analyse</h2>
+          <ol>
+            <li>Wechsle in den Tab <strong>KI-Analyse</strong> und wähle eine Aufnahme oder importiere ein Video aus <strong>Fotos</strong>.</li>
+            <li>Ziehe die 4 grünen/orangenen Eckpunkte exakt auf die vier Ecken des 8 m × 16 m Felds.</li>
+            <li>Trage Team- und Spielernamen ein und tippe auf <strong>Mit KI analysieren</strong>.</li>
+            <li>Erkunde <strong>Überblick (Heatmap)</strong>, <strong>Taktik</strong>, <strong>Spieler</strong> &amp; <strong>Szenen</strong> – oder nutze <strong>CSV Export</strong>.</li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Häufige Fragen (FAQ)</h2>
+
+        <details open>
+          <summary>Funktioniert BeachVision am Strand komplett ohne Internet?</summary>
+          <p>
+            Ja, zu 100 %. Sowohl das Live-Video-Delay als auch die komplette CoreML- &amp; Apple-Vision-KI-Analyse laufen vollständig offline direkt auf deinem iPhone oder iPad. Es wird kein Mobilfunk, kein WLAN und kein Benutzerkonto benötigt.
+          </p>
+        </details>
+
+        <details>
+          <summary>Welche Kameraposition liefert die beste KI-Erkennung?</summary>
+          <p>
+            Am besten filmst du leicht erhöht (ca. 1,5–2,5 m Stativhöhe) hinter einer Grundlinie im Querformat, sodass alle 4 Feldecken, die Netzlinie und die Flugbahn des Balls klar sichtbar sind. Vermeide starke Kameraschwenks während eines Ballwechsels.
+          </p>
+        </details>
+
+        <details>
+          <summary>Kann ich die KI-Analyse testen, ohne ein eigenes Video zu haben?</summary>
+          <p>
+            Ja! Öffne den Tab <strong>KI-Analyse</strong> und tippe auf <strong>Beispiel-Analyse öffnen</strong> (oder nach Videoauswahl auf <strong>Demo-Report</strong>). Damit kannst du sofort den 4-Tab-Match-Report, die 2D-Spielfeld-Heatmap, die Auto-Clip-Playlist und das Active-Learning ausprobieren.
+          </p>
+        </details>
+
+        <details>
+          <summary>Wie funktioniert „KI trainieren“ (Active-Learning)?</summary>
+          <p>
+            Unsichere Szenen werden im Match-Report oben hervorgehoben. Mit einem Tipp kannst du Aktionsart, Spieler oder Qualität korrigieren. Deine Statistiken aktualisieren sich sofort, und das lokale KI-Modell auf deinem Gerät lernt aus deinen Korrekturen – komplett ohne Cloud-Upload.
+          </p>
+        </details>
+
+        <details>
+          <summary>Welche Geräte und iOS-Versionen werden unterstützt?</summary>
+          <p>
+            BeachVision unterstützt iPhone und iPad ab <strong>iOS 17 / iPadOS 17</strong>. Für schnelle On-Device-KI-Analysen empfehlen wir Geräte mit Apple Neural Engine (iPhone 12 oder neuer / iPad mit A14 oder M-Chip).
+          </p>
+        </details>
+
+        <details>
+          <summary>Mein Gerät wird in der prallen Sonne warm – was hilft?</summary>
+          <p>
+            BeachVision überwacht den thermischen Zustand deines Geräts und warnt rechtzeitig. Schütze dein iPhone/iPad am Strand möglichst mit einem kleinen Sonnenschirm oder Schatten-Clip am Stativ und schalte die Bildschirmhelligkeit nur so hoch wie nötig.
+          </p>
+        </details>
+
+        <details>
+          <summary>Wie lösche ich gespeicherte Videos oder Match-Reports?</summary>
+          <p>
+            Im Tab <strong>KI-Analyse</strong> kannst du jedes lokale Video und jeden gespeicherten Match-Report direkt über das Papierkorb-Symbol (oder langes Drücken) dauerhaft vom Gerät löschen.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Kontakt &amp; Feedback</h2>
+        <p>
+          Hast du eine Frage, einen Fehler gefunden oder einen Feature-Wunsch für dein Beachvolleyball-Training? Schreib uns gerne direkt per E-Mail – bitte gib dabei kurz dein Gerätemodell und deine iOS-Version an.
+        </p>
+        <a class="cta-btn" href="mailto:support@beachvision.app?subject=BeachVision%20Support">E-Mail an Support schreiben</a>
+      </section>
+    </article>
+
+    <!-- ENGLISH SUPPORT -->
+    <article id="en" lang="en" class="hidden">
+      <div class="hero">
+        <div class="badge">Help &amp; Support</div>
+        <h1>BeachVision Support &amp; FAQ</h1>
+        <p class="subtitle">
+          Quick-start guides for Offline Live Video Delay, camera setup tips for On-Device AI scouting, and answers to frequently asked questions.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2>Quick Start: Live Delay</h2>
+          <ol>
+            <li>Mount your iPhone or iPad on a tripod behind the baseline or along the sideline.</li>
+            <li>Open the <strong>Live Delay</strong> tab and align the framing using the live PiP preview.</li>
+            <li>Select <strong>5s, 10s, 15s, or 20s</strong> (or fine-tune between 3–30 seconds).</li>
+            <li>Use <strong>Pause</strong> &amp; <strong>0.5× slow motion</strong> for immediate technique feedback, or tap <strong>Clip 15s</strong> to save highlights instantly.</li>
+          </ol>
+        </section>
+
+        <section class="card">
+          <h2>Quick Start: AI Analysis</h2>
+          <ol>
+            <li>Open the <strong>KI-Analyse</strong> tab and select a recording or import a video from <strong>Photos</strong>.</li>
+            <li>Drag the 4 corner markers onto the four corners of the 8m × 16m beach volleyball court.</li>
+            <li>Enter team and player names, then tap <strong>Mit KI analysieren</strong>.</li>
+            <li>Explore <strong>Overview (2D Heatmap)</strong>, <strong>Tactics</strong>, <strong>Players</strong> &amp; <strong>Clips</strong> — or share via <strong>CSV Export</strong>.</li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+
+        <details open>
+          <summary>Does BeachVision work completely offline at the beach?</summary>
+          <p>
+            Yes, 100%. Both Offline Live Video Delay and the CoreML + Apple Vision AI analysis run entirely on your iPhone or iPad. No Wi-Fi, cellular data, or account is required.
+          </p>
+        </details>
+
+        <details>
+          <summary>What is the best camera angle for accurate AI scouting?</summary>
+          <p>
+            Place your device on a stable tripod slightly elevated (around 1.5–2.5 m / 5–8 ft) behind one baseline in landscape orientation so all four court corners, the net, and ball trajectories stay in view without panning.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I try the Match Report without having a match video ready?</summary>
+          <p>
+            Yes! Open the <strong>KI-Analyse</strong> tab and tap <strong>Beispiel-Analyse öffnen</strong> (or <strong>Demo-Report</strong> when a video is selected) to explore the full 4-tab Match Report, 2D Court Heatmap, Auto-Clip Playlist, and Active-Learning review immediately.
+          </p>
+        </details>
+
+        <details>
+          <summary>How does on-device Active Learning work?</summary>
+          <p>
+            Uncertain rally events are highlighted in a review banner inside the Match Report. Tap to confirm or correct an action, player, or quality rating — your statistics recalculate immediately and the local model improves right on your device without uploading any data.
+          </p>
+        </details>
+
+        <details>
+          <summary>Which devices and iOS versions are supported?</summary>
+          <p>
+            BeachVision supports iPhone and iPad running <strong>iOS 17 / iPadOS 17 or later</strong>. For fastest on-device AI analysis, we recommend Apple Neural Engine devices (iPhone 12 or newer / iPad with A14 or Apple Silicon).
+          </p>
+        </details>
+
+        <details>
+          <summary>Tips for sunny beach days and device temperature</summary>
+          <p>
+            BeachVision monitors your device's thermal state and alerts you if it gets warm. Keeping your tripod shaded (e.g., with a small umbrella or phone shade) and lowering screen brightness when not actively watching replays helps extend outdoor sessions.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I delete recorded videos or saved reports?</summary>
+          <p>
+            In the <strong>KI-Analyse</strong> tab, tap the trash icon (or press and hold) on any local video or saved Match Report to permanently remove it from your device.
+          </p>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Contact &amp; Feedback</h2>
+        <p>
+          Need help, spotted a bug, or have a feature request for your beach volleyball training? Send us an email and include your device model and iOS version so we can help quickly.
+        </p>
+        <a class="cta-btn" href="mailto:support@beachvision.app?subject=BeachVision%20Support">Email Support</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 BeachVision &bull; <a href="./privacy.html">Datenschutz / Privacy</a> &bull; <a href="./support.html">Support &amp; FAQ</a>
+  </footer>
+
+  <noscript>
+    <style>#en.hidden, #de.hidden { display: block !important; }</style>
+  </noscript>
+
+  <script>
+    function setLang(lang) {
+      const de = document.getElementById('de');
+      const en = document.getElementById('en');
+      const btns = { de: document.getElementById('btn-de'), en: document.getElementById('btn-en'), both: document.getElementById('btn-both') };
+      Object.values(btns).forEach(b => b.classList.remove('active'));
+      if (lang === 'en') {
+        de.classList.add('hidden');
+        en.classList.remove('hidden');
+        btns.en.classList.add('active');
+        document.documentElement.lang = 'en';
+      } else if (lang === 'both') {
+        de.classList.remove('hidden');
+        en.classList.remove('hidden');
+        btns.both.classList.add('active');
+        document.documentElement.lang = 'de';
+      } else {
+        de.classList.remove('hidden');
+        en.classList.add('hidden');
+        btns.de.classList.add('active');
+        document.documentElement.lang = 'de';
+      }
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang') || window.location.hash.replace('#', '');
+      if (qLang === 'en' || qLang === 'de' || qLang === 'both') {
+        setLang(qLang);
+      } else if (navigator.language && !navigator.language.toLowerCase().startsWith('de')) {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datenschutzerklärung / Privacy Policy – BeachVision</title>
+  <meta name="description" content="Datenschutzerklärung (DSGVO) und Privacy Policy für BeachVision: 100 % lokale On-Device-Verarbeitung, kein Tracking, keine Server-Uploads.">
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --surface: #ffffff;
+      --surface-alt: #fff3e6;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1b1b1f;
+        --surface-alt: #251d17;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --border: #2e2e34;
+        --accent: #fb923c;
+        --accent-soft: rgba(251, 146, 60, 0.16);
+        --ok: #4ade80;
+        --ok-soft: rgba(74, 222, 128, 0.14);
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn, .nav-link {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover, .nav-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 22px 0 0;
+    }
+
+    .highlight-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .highlight-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .highlight-card span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    a { color: var(--accent); }
+
+    .hidden { display: none; }
+
+    .meta-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 16px;
+    }
+
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero, section.card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="./support.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>BeachVision</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="./support.html">Support &amp; FAQ</a>
+        <button type="button" class="lang-btn active" id="btn-de" onclick="setLang('de')">Deutsch</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+        <button type="button" class="lang-btn" id="btn-both" onclick="setLang('both')">DE + EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- GERMAN VERSION -->
+    <article id="de" lang="de">
+      <div class="hero">
+        <div class="badge">DSGVO-konform &bull; Data Not Collected</div>
+        <h1>Datenschutzerklärung – BeachVision</h1>
+        <p class="subtitle">
+          Datenschutz durch Technikgestaltung: Alle Videos, Kamera-Streams und KI-Auswertungen bleiben zu 100 % lokal auf deinem iPhone oder iPad.
+        </p>
+        <div class="highlights">
+          <div class="highlight-card">
+            <strong>100 % On-Device</strong>
+            <span>Live-Delay, CoreML Ball-Tracking &amp; Apple Vision laufen vollständig offline auf deinem Gerät.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Keine Server-Uploads</strong>
+            <span>Deine Match-Videos, Clips und Reports werden niemals an uns oder Dritte übertragen.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Kein Tracking &amp; keine Werbung</strong>
+            <span>Keine Analyse-SDKs, keine Werbe-IDs, keine Cookies, kein Benutzerkonto erforderlich.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2>1. Verantwortlicher</h2>
+        <p>
+          Verantwortlich für die Datenverarbeitung im Zusammenhang mit der iOS-/iPadOS-App <strong>BeachVision</strong> im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
+        </p>
+        <p>
+          <strong>BeachVision App Development</strong><br>
+          E-Mail: <a href="mailto:support@beachvision.app">support@beachvision.app</a><br>
+          <em>(Hinweis für den App-Betreiber: Bitte vor Veröffentlichung Namen, Anschrift und tatsächliche Kontakt-E-Mail ergänzen.)</em>
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>2. Grundsatz: Keine Datenerhebung („Data Not Collected“)</h2>
+        <p>
+          BeachVision wurde so entwickelt, dass wir <strong>keinerlei personenbezogene Daten</strong> erheben, speichern oder an externe Server übertragen. Die App funktioniert ohne Registrierung, ohne Anmeldung und ohne Internetverbindung.
+        </p>
+        <ul>
+          <li>Es werden keine Nutzungsstatistiken, Telemetriedaten oder Absturzberichte an uns gesendet.</li>
+          <li>Es sind keine Tracking-, Werbe- oder Social-Media-SDKs integriert.</li>
+          <li>Es findet kein profilbildendes Tracking im Sinne der Apple App Tracking Transparency (ATT) statt.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Lokale Verarbeitung &amp; Geräteberechtigungen</h2>
+        <p>
+          Für die Kernfunktionen benötigt BeachVision – ausschließlich nach deiner ausdrücklichen Zustimmung über iOS/iPadOS – Zugriff auf folgende Gerätefunktionen. Sämtliche Verarbeitung erfolgt lokal auf deinem Gerät (Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO zur Bereitstellung der App-Funktion bzw. Art. 6 Abs. 1 lit. a DSGVO durch Erteilung der Systemberechtigung):
+        </p>
+
+        <h3>Kamera (<code>NSCameraUsageDescription</code>)</h3>
+        <p>
+          Wird für das zeitversetzte Offline Live-Delay (Hardware-H.264 Ring-Buffer im Arbeitsspeicher) sowie für freiwillige Match-Aufnahmen genutzt. Kamerabilder werden nicht ins Internet gesendet.
+        </p>
+
+        <h3>Mikrofon (<code>NSMicrophoneUsageDescription</code>)</h3>
+        <p>
+          Wird ausschließlich genutzt, um auf Wunsch Match-Videos und Instant-Clips mit Ton aufzunehmen. Es erfolgt keine Sprachauswertung und kein Upload von Audiodaten.
+        </p>
+
+        <h3>Fotos-Mediathek – Lesen &amp; Speichern (<code>NSPhotoLibraryUsageDescription</code> &amp; <code>NSPhotoLibraryAddUsageDescription</code>)</h3>
+        <p>
+          Lesender Zugriff erfolgt nur auf genau die Videos, die du aktiv über die Apple-Fotoauswahl für die KI-Analyse importierst. Schreibender Zugriff erfolgt nur, wenn du einen aufgenommenen Clip bewusst in deiner Fotos-Mediathek speicherst.
+        </p>
+
+        <h3>On-Device KI-Analyse &amp; lokales Active-Learning</h3>
+        <p>
+          Die Beachvolleyball-Analyse läuft lokal über <strong>Apple CoreML</strong> (<code>VballNetV4c</code>) und <strong>Apple Vision</strong> (Körperposen-Erkennung) direkt auf deinem Gerät. Wenn du Szenen im Match-Report manuell korrigierst („KI trainieren“), werden diese Korrekturen ausschließlich lokal im App-Speicher genutzt, um die Erkennung auf deinem Gerät zu verbessern.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>4. Speicherdauer, Export &amp; Löschung</h2>
+        <p>
+          Alle von dir aufgenommenen Videos, importierten Clips, Match-Reports, Teamnamen und lokalen Active-Learning-Einstellungen werden ausschließlich im geschützten App-Speicher deines Geräts abgelegt.
+        </p>
+        <ul>
+          <li>Du kannst einzelne Videos und Auswertungen jederzeit direkt in der App löschen.</li>
+          <li>Durch das Deinstallieren von BeachVision werden alle lokal in der App gespeicherten Daten vollständig vom Gerät entfernt.</li>
+          <li>Wenn du die Funktion „CSV Export“ über das iOS-Teilen-Menü nutzt, entscheidest ausschließlich du selbst, wohin die exportierte Datei weitergegeben wird.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Kontaktaufnahme per E-Mail</h2>
+        <p>
+          Wenn du uns per E-Mail an <a href="mailto:support@beachvision.app">support@beachvision.app</a> kontaktierst, verwenden wir deine Angaben ausschließlich zur Bearbeitung deiner Support-Anfrage (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO) und löschen sie, sobald dein Anliegen abschließend geklärt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>6. Deine Rechte nach der DSGVO</h2>
+        <p>
+          Dir stehen – sofern personenbezogene Daten verarbeitet werden (z. B. im Rahmen einer Support-E-Mail) – jederzeit die Rechte auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch (Art. 21 DSGVO) zu. Zudem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO).
+        </p>
+        <p class="meta-note">
+          Stand dieser Datenschutzerklärung: 2026 &bull; Gültig für BeachVision (iOS &amp; iPadOS)
+        </p>
+      </section>
+    </article>
+
+    <!-- ENGLISH VERSION -->
+    <article id="en" lang="en" class="hidden">
+      <div class="hero">
+        <div class="badge">GDPR Compliant &bull; Data Not Collected</div>
+        <h1>Privacy Policy – BeachVision</h1>
+        <p class="subtitle">
+          Privacy by design: All videos, live camera feeds, and AI match analyses stay 100% locally on your iPhone or iPad.
+        </p>
+        <div class="highlights">
+          <div class="highlight-card">
+            <strong>100% On-Device</strong>
+            <span>Live Delay, CoreML ball tracking &amp; Apple Vision body pose run completely offline on your device.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>Zero Server Uploads</strong>
+            <span>Your match recordings, clips, and scouting reports are never sent to us or any third party.</span>
+          </div>
+          <div class="highlight-card">
+            <strong>No Tracking &amp; No Ads</strong>
+            <span>No analytics SDKs, no ad identifiers, no cookies, and no user account required.</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2>1. Data Controller</h2>
+        <p>
+          The responsible party for the <strong>BeachVision</strong> iOS / iPadOS app under the EU General Data Protection Regulation (GDPR) is:
+        </p>
+        <p>
+          <strong>BeachVision App Development</strong><br>
+          Email: <a href="mailto:support@beachvision.app">support@beachvision.app</a><br>
+          <em>(Publisher note: Replace with your legal name, postal address, and live support email before publication.)</em>
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>2. Zero Data Collection ("Data Not Collected")</h2>
+        <p>
+          BeachVision is engineered so that we <strong>do not collect, store, or transmit any personal data</strong> off your device. No sign-up, login, or internet connection is required.
+        </p>
+        <ul>
+          <li>We do not collect usage telemetry, behavioral analytics, or crash logs.</li>
+          <li>The app contains no third-party advertising, tracking, or social media SDKs.</li>
+          <li>BeachVision does not track you across apps or websites and does not access the IDFA.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. On-Device Processing &amp; Device Permissions</h2>
+        <p>
+          To provide its core features, BeachVision requests the following system permissions only when needed. All processing happens strictly on-device (legal basis: Art. 6(1)(b) GDPR for app functionality and Art. 6(1)(a) GDPR via OS permission):
+        </p>
+
+        <h3>Camera (<code>NSCameraUsageDescription</code>)</h3>
+        <p>
+          Used for offline delayed live playback via an in-memory hardware H.264 ring buffer and optional match recording. Camera feeds never leave your device.
+        </p>
+
+        <h3>Microphone (<code>NSMicrophoneUsageDescription</code>)</h3>
+        <p>
+          Used solely to capture audio when recording match videos or instant clips. Audio is never uploaded or shared with third parties.
+        </p>
+
+        <h3>Photo Library – Read &amp; Add (<code>NSPhotoLibraryUsageDescription</code> &amp; <code>NSPhotoLibraryAddUsageDescription</code>)</h3>
+        <p>
+          Read access is used only for videos you explicitly pick for AI match analysis. Write access is used only when you choose to save a recorded clip to your Photos library.
+        </p>
+
+        <h3>On-Device AI Analysis &amp; Local Active Learning</h3>
+        <p>
+          All match scouting runs locally using <strong>Apple CoreML</strong> (<code>VballNetV4c</code>) and <strong>Apple Vision</strong> human body pose detection. When you confirm or correct events inside a Match Report, those refinements are stored strictly on your device to personalize local detection accuracy.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>4. Storage, Export &amp; Deletion</h2>
+        <p>
+          Recordings, imported clips, match reports, team rosters, and local active-learning settings remain exclusively inside the app's sandbox on your device.
+        </p>
+        <ul>
+          <li>You can delete individual videos and match reports directly inside the app at any time.</li>
+          <li>Uninstalling BeachVision permanently removes all locally stored app data from your device.</li>
+          <li>When you export match statistics via the iOS Share Sheet ("CSV Export"), you alone control where the exported file is sent.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Support Emails</h2>
+        <p>
+          If you email us at <a href="mailto:support@beachvision.app">support@beachvision.app</a>, we use your message solely to respond to your support inquiry (Art. 6(1)(b)/(f) GDPR) and delete it once resolved unless legal retention requirements apply.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>6. Your Rights Under GDPR</h2>
+        <p>
+          Where personal data is processed (such as in a support email), you have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20), objection (Art. 21), and the right to lodge a complaint with a supervisory authority (Art. 77 GDPR).
+        </p>
+        <p class="meta-note">
+          Last updated: 2026 &bull; Applies to BeachVision (iOS &amp; iPadOS)
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 BeachVision &bull; <a href="./privacy.html">Datenschutz / Privacy</a> &bull; <a href="./support.html">Support &amp; FAQ</a>
+  </footer>
+
+  <noscript>
+    <style>#en.hidden, #de.hidden { display: block !important; }</style>
+  </noscript>
+
+  <script>
+    function setLang(lang) {
+      const de = document.getElementById('de');
+      const en = document.getElementById('en');
+      const btns = { de: document.getElementById('btn-de'), en: document.getElementById('btn-en'), both: document.getElementById('btn-both') };
+      Object.values(btns).forEach(b => b.classList.remove('active'));
+      if (lang === 'en') {
+        de.classList.add('hidden');
+        en.classList.remove('hidden');
+        btns.en.classList.add('active');
+        document.documentElement.lang = 'en';
+      } else if (lang === 'both') {
+        de.classList.remove('hidden');
+        en.classList.remove('hidden');
+        btns.both.classList.add('active');
+        document.documentElement.lang = 'de';
+      } else {
+        de.classList.remove('hidden');
+        en.classList.add('hidden');
+        btns.de.classList.add('active');
+        document.documentElement.lang = 'de';
+      }
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang') || window.location.hash.replace('#', '');
+      if (qLang === 'en' || qLang === 'de' || qLang === 'both') {
+        setLang(qLang);
+      } else if (navigator.language && !navigator.language.toLowerCase().startsWith('de')) {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>
